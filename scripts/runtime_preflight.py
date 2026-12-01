@@ -137,6 +137,10 @@ def run_gate(quiet: bool = False) -> list[str]:
         eng = engine.LearningEngine(root=ROOT)
         eng.init_db()
         report(f"[ok] learning engine db: {eng.db_path}", quiet)
+        if eng.db is not None and eng.db.last_backup is not None:
+            report(f"[ok] schema upgrade: backed up to {eng.db.last_backup.name}", quiet)
+        if eng.db is not None and eng.db.migrations_applied:
+            report(f"[ok] migrations applied: {', '.join(eng.db.migrations_applied)}", quiet)
     except Exception as exc:  # noqa: BLE001
         problems.append(f"learning engine failed to initialize: {exc}")
 
