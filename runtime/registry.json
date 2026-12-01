@@ -638,6 +638,151 @@
         "client-side",
         "server-side"
       ]
+    },
+    "saml": {
+      "name": "SAML Security",
+      "file": "skills/saml.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "saml",
+        "saml-sso",
+        "saml-injection"
+      ],
+      "tags": [
+        "auth",
+        "saml",
+        "sso",
+        "identity",
+        "xml"
+      ]
+    },
+    "mfa-otp": {
+      "name": "MFA / OTP Bypass",
+      "file": "skills/mfa-otp.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "mfa-otp",
+        "mfa",
+        "otp",
+        "2fa"
+      ],
+      "tags": [
+        "auth",
+        "mfa",
+        "otp",
+        "identity",
+        "workflow"
+      ]
+    },
+    "password-reset": {
+      "name": "Password Reset Abuse",
+      "file": "skills/password-reset.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "password-reset",
+        "forgot-password",
+        "reset-token"
+      ],
+      "tags": [
+        "auth",
+        "password-reset",
+        "identity",
+        "workflow",
+        "ato"
+      ]
+    },
+    "session-management": {
+      "name": "Session Management",
+      "file": "skills/session-management.md",
+      "phase": "exploit",
+      "severity": "medium",
+      "aliases": [
+        "session-management",
+        "session",
+        "session-fixation"
+      ],
+      "tags": [
+        "auth",
+        "session",
+        "cookies",
+        "identity",
+        "tokens"
+      ]
+    },
+    "account-takeover-chains": {
+      "name": "Account Takeover Chains",
+      "file": "skills/account-takeover-chains.md",
+      "phase": "exploit",
+      "severity": "critical",
+      "aliases": [
+        "account-takeover-chains",
+        "ato",
+        "account-takeover"
+      ],
+      "tags": [
+        "auth",
+        "ato",
+        "identity",
+        "chain",
+        "high-impact"
+      ]
+    },
+    "bfla": {
+      "name": "Broken Function-Level Authorization",
+      "file": "skills/bfla.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "bfla",
+        "broken-function-level-authorization",
+        "function-level-authz"
+      ],
+      "tags": [
+        "authz",
+        "bfla",
+        "api",
+        "access-control",
+        "privilege-escalation"
+      ]
+    },
+    "mass-assignment": {
+      "name": "Mass Assignment",
+      "file": "skills/mass-assignment.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "mass-assignment",
+        "autobinding",
+        "parameter-binding"
+      ],
+      "tags": [
+        "authz",
+        "mass-assignment",
+        "api",
+        "objects",
+        "privilege-escalation"
+      ]
+    },
+    "tenant-isolation": {
+      "name": "Tenant Isolation",
+      "file": "skills/tenant-isolation.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "tenant-isolation",
+        "multi-tenancy",
+        "cross-tenant"
+      ],
+      "tags": [
+        "authz",
+        "tenant",
+        "multi-tenant",
+        "access-control",
+        "data-exposure"
+      ]
     }
   },
   "aliases": {
@@ -769,7 +914,32 @@
     "smuggling": "request-smuggling",
     "websocket-security": "websocket-security",
     "websocket": "websocket-security",
-    "cswsh": "websocket-security"
+    "cswsh": "websocket-security",
+    "saml": "saml",
+    "saml-sso": "saml",
+    "saml-injection": "saml",
+    "mfa-otp": "mfa-otp",
+    "mfa": "mfa-otp",
+    "otp": "mfa-otp",
+    "2fa": "mfa-otp",
+    "password-reset": "password-reset",
+    "forgot-password": "password-reset",
+    "reset-token": "password-reset",
+    "session-management": "session-management",
+    "session": "session-management",
+    "session-fixation": "session-management",
+    "account-takeover-chains": "account-takeover-chains",
+    "ato": "account-takeover-chains",
+    "account-takeover": "account-takeover-chains",
+    "bfla": "bfla",
+    "broken-function-level-authorization": "bfla",
+    "function-level-authz": "bfla",
+    "mass-assignment": "mass-assignment",
+    "autobinding": "mass-assignment",
+    "parameter-binding": "mass-assignment",
+    "tenant-isolation": "tenant-isolation",
+    "multi-tenancy": "tenant-isolation",
+    "cross-tenant": "tenant-isolation"
   },
   "routes": {
     "start": [
@@ -804,13 +974,20 @@
       "idor",
       "auth-bypass",
       "jwt",
-      "business-logic"
+      "business-logic",
+      "bfla",
+      "mass-assignment"
     ],
     "auth": [
       "auth-bypass",
       "jwt",
       "oauth",
-      "csrf"
+      "csrf",
+      "saml",
+      "mfa-otp",
+      "password-reset",
+      "session-management",
+      "account-takeover-chains"
     ],
     "injection": [
       "sqli",
@@ -856,7 +1033,10 @@
     "logic": [
       "business-logic",
       "idor",
-      "race-condition"
+      "race-condition",
+      "bfla",
+      "mass-assignment",
+      "tenant-isolation"
     ],
     "upload": [
       "file-upload",
@@ -878,7 +1058,8 @@
       "file-upload",
       "command-injection",
       "deserialization",
-      "xxe"
+      "xxe",
+      "account-takeover-chains"
     ],
     "full": [
       "recon",
@@ -916,7 +1097,15 @@
       "cache-poisoning",
       "host-header-injection",
       "request-smuggling",
-      "websocket-security"
+      "websocket-security",
+      "saml",
+      "mfa-otp",
+      "password-reset",
+      "session-management",
+      "account-takeover-chains",
+      "bfla",
+      "mass-assignment",
+      "tenant-isolation"
     ],
     "parser": [
       "xxe",
@@ -929,6 +1118,19 @@
       "host-header-injection",
       "request-smuggling",
       "websocket-security"
+    ],
+    "identity": [
+      "saml",
+      "mfa-otp",
+      "password-reset",
+      "session-management",
+      "account-takeover-chains"
+    ],
+    "authz": [
+      "idor",
+      "bfla",
+      "mass-assignment",
+      "tenant-isolation"
     ]
   },
   "agents": {
