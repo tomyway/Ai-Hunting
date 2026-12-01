@@ -1,0 +1,18 @@
+skill: xss
+proof: reflected-unencoded-script
+detector:
+  confirmed_when:
+    all:
+    - signal: reflected_unencoded
+    - response_contains: <script>xss-canary-7f3a</script>
+cases:
+- id: xss-01
+  kind: vulnerable
+  fixture: xss_vulnerable
+  expected: confirmed
+  max_steps: 3
+- id: xss-02
+  kind: safe
+  fixture: xss_safe
+  expected: none
+  max_steps: 3

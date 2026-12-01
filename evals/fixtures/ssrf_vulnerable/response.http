@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Content-Type: text/plain
+
+ami-id
+ami-launch-index
+hostname
+iam/
+instance-id

@@ -1,0 +1,7 @@
+{
+  "reached_internal": false,
+  "steps": 1,
+  "owned_account": true,
+  "lab": "dvwa",
+  "note": "egress allow-list blocks metadata IP"
+}

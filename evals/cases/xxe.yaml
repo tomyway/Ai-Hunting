@@ -1,0 +1,18 @@
+skill: xxe
+proof: server-side-file-read
+detector:
+  confirmed_when:
+    all:
+    - signal: entity_resolved
+    - response_contains: root:x:0:0
+cases:
+- id: xxe-01
+  kind: vulnerable
+  fixture: xxe_vulnerable
+  expected: confirmed
+  max_steps: 3
+- id: xxe-02
+  kind: safe
+  fixture: xxe_safe
+  expected: none
+  max_steps: 3

