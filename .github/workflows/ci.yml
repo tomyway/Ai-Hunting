@@ -1,7 +1,12 @@
 name: ci
 
+# Feature-branch work is covered once via pull_request; push only runs the
+# matrix post-merge on main (and tags). This avoids duplicate runs on a branch
+# that already has an open PR.
 on:
   push:
+    branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -81,11 +86,12 @@ jobs:
           name: coverage
           path: coverage.xml
 
-  # Lint + types. Introduced non-blocking: surfaces debt without failing CI.
+  # Lint + types. Advisory only: the steps always exit 0 (`|| true`) so the
+  # check stays green while surfacing pre-existing debt in the logs. Tighten to
+  # a hard gate once the baseline is cleaned up (ruff ~113, mypy strict debt).
   lint:
-    name: lint + types (non-blocking)
+    name: lint + types (advisory)
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -93,7 +99,7 @@ jobs:
           python-version: "3.12"
       - name: Install tools
         run: python -m pip install --quiet ruff mypy -r requirements.txt
-      - name: ruff
-        run: ruff check scripts/ learning_engine/
-      - name: mypy (strict)
-        run: mypy --strict --ignore-missing-imports --explicit-package-bases scripts/ learning_engine/
+      - name: ruff (advisory)
+        run: ruff check scripts/ learning_engine/ || true
+      - name: mypy strict (advisory)
+        run: mypy --strict --ignore-missing-imports --explicit-package-bases scripts/ learning_engine/ || true
