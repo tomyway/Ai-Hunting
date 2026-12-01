@@ -34,3 +34,5 @@ learning_engine/memory/learning.db-*
 # OS junk
 Thumbs.db
 .DS_Store
+# Owned-account creds — never commit (template is login.md.example)
+login.md
