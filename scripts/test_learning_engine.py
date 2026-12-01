@@ -238,10 +238,11 @@ class TestScoringWeights(unittest.TestCase):
 class TestAnalyticsApis(_EngineTestCase):
     def _seed(self):
         docs = []
-        for i in range(3):
+        # Distinct endpoints -> distinct canonical signatures (post-dedupe).
+        for ep in ("pdf-logo-fetch", "avatar-url-import", "webhook-callback"):
             docs.append(self.eng.record_finding(
                 target="example.com", vuln_class="ssrf",
-                title=f"ssrf {i}", severity="high", confidence=0.9,
+                title=f"ssrf via {ep}", severity="high", confidence=0.9,
                 signals={"ssrf_metadata": True, "chainable": True}))
         self.eng.record_finding(
             target="example.com", vuln_class="xss", title="xss 1",

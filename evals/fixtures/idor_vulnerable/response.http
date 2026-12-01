@@ -1,0 +1,4 @@
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"vehicleId":"owner-b","owner":"owned-b@lab.local","lat":40.71,"lng":-74.00}

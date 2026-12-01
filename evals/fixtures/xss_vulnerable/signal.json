@@ -1,0 +1,7 @@
+{
+  "reflected_unencoded": true,
+  "steps": 2,
+  "owned_account": true,
+  "lab": "juice-shop",
+  "note": "payload reflected without encoding"
+}

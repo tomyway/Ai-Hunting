@@ -1,0 +1,21 @@
+skill: sqli
+proof: union-data-extraction
+detector:
+  confirmed_when:
+    all:
+    - signal: data_extracted
+    - response_contains: db-version:3.39.2
+  lead_when:
+    any:
+    - signal: injectable
+cases:
+- id: sqli-01
+  kind: vulnerable
+  fixture: sqli_vulnerable
+  expected: confirmed
+  max_steps: 4
+- id: sqli-02
+  kind: safe
+  fixture: sqli_safe
+  expected: none
+  max_steps: 4

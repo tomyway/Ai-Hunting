@@ -1,0 +1,2 @@
+GET /rest/products/search?q=<script>xss-canary-7f3a</script> HTTP/1.1
+Host: juice-shop.lab.local

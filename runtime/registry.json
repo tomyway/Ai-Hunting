@@ -347,6 +347,626 @@
         "filesystem",
         "rce"
       ]
+    },
+    "xxe": {
+      "name": "XML External Entity",
+      "file": "skills/xxe.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "xxe",
+        "xml-external-entity",
+        "xxe-injection"
+      ],
+      "tags": [
+        "injection",
+        "parser",
+        "xml",
+        "file-read",
+        "server-side",
+        "oob"
+      ]
+    },
+    "command-injection": {
+      "name": "OS Command Injection",
+      "file": "skills/command-injection.md",
+      "phase": "exploit",
+      "severity": "critical",
+      "aliases": [
+        "command-injection",
+        "cmdi",
+        "os-command-injection"
+      ],
+      "tags": [
+        "injection",
+        "rce",
+        "command",
+        "server-side",
+        "shell"
+      ]
+    },
+    "nosql-injection": {
+      "name": "NoSQL Injection",
+      "file": "skills/nosql-injection.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "nosql-injection",
+        "nosql",
+        "nosqli"
+      ],
+      "tags": [
+        "injection",
+        "nosql",
+        "database",
+        "api",
+        "auth"
+      ]
+    },
+    "ldap-injection": {
+      "name": "LDAP Injection",
+      "file": "skills/ldap-injection.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "ldap-injection",
+        "ldap",
+        "ldapi"
+      ],
+      "tags": [
+        "injection",
+        "ldap",
+        "directory",
+        "auth",
+        "enterprise"
+      ]
+    },
+    "deserialization": {
+      "name": "Insecure Deserialization",
+      "file": "skills/deserialization.md",
+      "phase": "exploit",
+      "severity": "critical",
+      "aliases": [
+        "deserialization",
+        "insecure-deserialization",
+        "object-injection"
+      ],
+      "tags": [
+        "injection",
+        "deserialization",
+        "rce",
+        "parser",
+        "server-side"
+      ]
+    },
+    "crlf-injection": {
+      "name": "CRLF Injection",
+      "file": "skills/crlf-injection.md",
+      "phase": "exploit",
+      "severity": "medium",
+      "aliases": [
+        "crlf-injection",
+        "crlf",
+        "response-splitting",
+        "http-response-splitting"
+      ],
+      "tags": [
+        "injection",
+        "crlf",
+        "headers",
+        "response-splitting",
+        "client-side"
+      ]
+    },
+    "email-injection": {
+      "name": "Email Header / SMTP Injection",
+      "file": "skills/email-injection.md",
+      "phase": "exploit",
+      "severity": "medium",
+      "aliases": [
+        "email-injection",
+        "smtp-injection",
+        "email-header-injection"
+      ],
+      "tags": [
+        "injection",
+        "email",
+        "smtp",
+        "headers",
+        "workflow"
+      ]
+    },
+    "cors-misconfiguration": {
+      "name": "CORS Misconfiguration",
+      "file": "skills/cors-misconfiguration.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "cors-misconfiguration",
+        "cors",
+        "cors-misconfig"
+      ],
+      "tags": [
+        "client-side",
+        "cors",
+        "headers",
+        "api",
+        "cross-origin"
+      ]
+    },
+    "prototype-pollution": {
+      "name": "Prototype Pollution",
+      "file": "skills/prototype-pollution.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "prototype-pollution",
+        "proto-pollution",
+        "prototype"
+      ],
+      "tags": [
+        "client-side",
+        "javascript",
+        "prototype-pollution",
+        "injection",
+        "node"
+      ]
+    },
+    "dom-xss-sinks": {
+      "name": "DOM XSS Sinks",
+      "file": "skills/dom-xss-sinks.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "dom-xss-sinks",
+        "dom-based-xss",
+        "dom-sinks"
+      ],
+      "tags": [
+        "client-side",
+        "xss",
+        "dom",
+        "javascript",
+        "sinks"
+      ]
+    },
+    "postmessage-security": {
+      "name": "postMessage Security",
+      "file": "skills/postmessage-security.md",
+      "phase": "exploit",
+      "severity": "medium",
+      "aliases": [
+        "postmessage-security",
+        "postmessage",
+        "window-messaging"
+      ],
+      "tags": [
+        "client-side",
+        "postmessage",
+        "javascript",
+        "cross-origin",
+        "messaging"
+      ]
+    },
+    "clickjacking": {
+      "name": "Clickjacking",
+      "file": "skills/clickjacking.md",
+      "phase": "exploit",
+      "severity": "low",
+      "aliases": [
+        "clickjacking",
+        "ui-redressing",
+        "frame-injection"
+      ],
+      "tags": [
+        "client-side",
+        "clickjacking",
+        "ui-redress",
+        "headers",
+        "framing"
+      ]
+    },
+    "cache-poisoning": {
+      "name": "Web Cache Poisoning",
+      "file": "skills/cache-poisoning.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "cache-poisoning",
+        "web-cache-poisoning",
+        "cache-deception"
+      ],
+      "tags": [
+        "infrastructure",
+        "cache",
+        "headers",
+        "edge",
+        "server-side"
+      ]
+    },
+    "host-header-injection": {
+      "name": "Host Header Injection",
+      "file": "skills/host-header-injection.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "host-header-injection",
+        "host-header",
+        "host-injection"
+      ],
+      "tags": [
+        "infrastructure",
+        "host-header",
+        "headers",
+        "server-side",
+        "edge"
+      ]
+    },
+    "request-smuggling": {
+      "name": "HTTP Request Smuggling",
+      "file": "skills/request-smuggling.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "request-smuggling",
+        "http-request-smuggling",
+        "http-desync",
+        "smuggling"
+      ],
+      "tags": [
+        "infrastructure",
+        "request-smuggling",
+        "desync",
+        "edge",
+        "server-side"
+      ]
+    },
+    "websocket-security": {
+      "name": "WebSocket Security",
+      "file": "skills/websocket-security.md",
+      "phase": "exploit",
+      "severity": "medium",
+      "aliases": [
+        "websocket-security",
+        "websocket",
+        "cswsh"
+      ],
+      "tags": [
+        "infrastructure",
+        "websocket",
+        "realtime",
+        "client-side",
+        "server-side"
+      ]
+    },
+    "saml": {
+      "name": "SAML Security",
+      "file": "skills/saml.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "saml",
+        "saml-sso",
+        "saml-injection"
+      ],
+      "tags": [
+        "auth",
+        "saml",
+        "sso",
+        "identity",
+        "xml"
+      ]
+    },
+    "mfa-otp": {
+      "name": "MFA / OTP Bypass",
+      "file": "skills/mfa-otp.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "mfa-otp",
+        "mfa",
+        "otp",
+        "2fa"
+      ],
+      "tags": [
+        "auth",
+        "mfa",
+        "otp",
+        "identity",
+        "workflow"
+      ]
+    },
+    "password-reset": {
+      "name": "Password Reset Abuse",
+      "file": "skills/password-reset.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "password-reset",
+        "forgot-password",
+        "reset-token"
+      ],
+      "tags": [
+        "auth",
+        "password-reset",
+        "identity",
+        "workflow",
+        "ato"
+      ]
+    },
+    "session-management": {
+      "name": "Session Management",
+      "file": "skills/session-management.md",
+      "phase": "exploit",
+      "severity": "medium",
+      "aliases": [
+        "session-management",
+        "session",
+        "session-fixation"
+      ],
+      "tags": [
+        "auth",
+        "session",
+        "cookies",
+        "identity",
+        "tokens"
+      ]
+    },
+    "account-takeover-chains": {
+      "name": "Account Takeover Chains",
+      "file": "skills/account-takeover-chains.md",
+      "phase": "exploit",
+      "severity": "critical",
+      "aliases": [
+        "account-takeover-chains",
+        "ato",
+        "account-takeover"
+      ],
+      "tags": [
+        "auth",
+        "ato",
+        "identity",
+        "chain",
+        "high-impact"
+      ]
+    },
+    "bfla": {
+      "name": "Broken Function-Level Authorization",
+      "file": "skills/bfla.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "bfla",
+        "broken-function-level-authorization",
+        "function-level-authz"
+      ],
+      "tags": [
+        "authz",
+        "bfla",
+        "api",
+        "access-control",
+        "privilege-escalation"
+      ]
+    },
+    "mass-assignment": {
+      "name": "Mass Assignment",
+      "file": "skills/mass-assignment.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "mass-assignment",
+        "autobinding",
+        "parameter-binding"
+      ],
+      "tags": [
+        "authz",
+        "mass-assignment",
+        "api",
+        "objects",
+        "privilege-escalation"
+      ]
+    },
+    "tenant-isolation": {
+      "name": "Tenant Isolation",
+      "file": "skills/tenant-isolation.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "tenant-isolation",
+        "multi-tenancy",
+        "cross-tenant"
+      ],
+      "tags": [
+        "authz",
+        "tenant",
+        "multi-tenant",
+        "access-control",
+        "data-exposure"
+      ]
+    },
+    "js-deep-analysis": {
+      "name": "JS Deep Analysis",
+      "file": "skills/js-deep-analysis.md",
+      "phase": "exploit",
+      "severity": "medium",
+      "aliases": [
+        "js-deep-analysis",
+        "js-analysis",
+        "javascript-analysis",
+        "source-map-analysis"
+      ],
+      "tags": [
+        "discovery",
+        "javascript",
+        "source-maps",
+        "endpoints",
+        "secrets"
+      ]
+    },
+    "parameter-discovery": {
+      "name": "Parameter Discovery",
+      "file": "skills/parameter-discovery.md",
+      "phase": "exploit",
+      "severity": "low",
+      "aliases": [
+        "parameter-discovery",
+        "param-mining",
+        "parameter-analysis-and-guessing",
+        "param-discovery"
+      ],
+      "tags": [
+        "discovery",
+        "parameters",
+        "fuzzing",
+        "api",
+        "hidden-params"
+      ]
+    },
+    "content-discovery": {
+      "name": "Content Discovery",
+      "file": "skills/content-discovery.md",
+      "phase": "recon",
+      "severity": "info",
+      "aliases": [
+        "content-discovery",
+        "dir-brute",
+        "path-discovery",
+        "forced-browsing"
+      ],
+      "tags": [
+        "discovery",
+        "recon",
+        "fuzzing",
+        "paths",
+        "hidden-endpoints"
+      ]
+    },
+    "tech-fingerprint": {
+      "name": "Technology Fingerprinting",
+      "file": "skills/tech-fingerprint.md",
+      "phase": "recon",
+      "severity": "info",
+      "aliases": [
+        "tech-fingerprint",
+        "fingerprinting",
+        "tech-detection"
+      ],
+      "tags": [
+        "discovery",
+        "recon",
+        "fingerprint",
+        "stack",
+        "waf"
+      ]
+    },
+    "cloud-storage": {
+      "name": "Cloud Storage Exposure",
+      "file": "skills/cloud-storage.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "cloud-storage",
+        "s3",
+        "bucket",
+        "blob-storage"
+      ],
+      "tags": [
+        "cloud",
+        "storage",
+        "s3",
+        "misconfiguration",
+        "data-exposure"
+      ]
+    },
+    "cloud-iam": {
+      "name": "Cloud IAM & Metadata",
+      "file": "skills/cloud-iam.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "cloud-iam",
+        "iam",
+        "metadata-service",
+        "instance-metadata"
+      ],
+      "tags": [
+        "cloud",
+        "iam",
+        "metadata",
+        "credentials",
+        "ssrf"
+      ]
+    },
+    "llm-ai-security": {
+      "name": "LLM / AI Security",
+      "file": "skills/llm-ai-security.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "llm-ai-security",
+        "prompt-injection",
+        "llm-security",
+        "ai-security"
+      ],
+      "tags": [
+        "ai",
+        "llm",
+        "prompt-injection",
+        "agents",
+        "injection"
+      ]
+    },
+    "mobile-api": {
+      "name": "Mobile API Testing",
+      "file": "skills/mobile-api.md",
+      "phase": "exploit",
+      "severity": "medium",
+      "aliases": [
+        "mobile-api",
+        "mobile",
+        "api-mobile"
+      ],
+      "tags": [
+        "mobile",
+        "api",
+        "endpoints",
+        "authz",
+        "secrets"
+      ]
+    },
+    "evidence-packaging": {
+      "name": "Evidence Packaging",
+      "file": "skills/evidence-packaging.md",
+      "phase": "recon",
+      "severity": "info",
+      "aliases": [
+        "evidence-packaging",
+        "evidence-pack",
+        "poc-packaging"
+      ],
+      "tags": [
+        "reporting",
+        "evidence",
+        "poc",
+        "hygiene"
+      ]
+    },
+    "report-writing": {
+      "name": "Report Writing",
+      "file": "skills/report-writing.md",
+      "phase": "recon",
+      "severity": "info",
+      "aliases": [
+        "report-writing",
+        "writeup",
+        "disclosure-report"
+      ],
+      "tags": [
+        "reporting",
+        "writeup",
+        "disclosure",
+        "triage"
+      ]
     }
   },
   "aliases": {
@@ -428,7 +1048,118 @@
     "open-redirect": "open-redirect",
     "race-condition": "race-condition",
     "business-logic": "business-logic",
-    "file-upload": "file-upload"
+    "file-upload": "file-upload",
+    "xxe": "xxe",
+    "xml-external-entity": "xxe",
+    "xxe-injection": "xxe",
+    "command-injection": "command-injection",
+    "cmdi": "command-injection",
+    "os-command-injection": "command-injection",
+    "nosql-injection": "nosql-injection",
+    "nosql": "nosql-injection",
+    "nosqli": "nosql-injection",
+    "ldap-injection": "ldap-injection",
+    "ldap": "ldap-injection",
+    "ldapi": "ldap-injection",
+    "deserialization": "deserialization",
+    "insecure-deserialization": "deserialization",
+    "object-injection": "deserialization",
+    "crlf-injection": "crlf-injection",
+    "crlf": "crlf-injection",
+    "response-splitting": "crlf-injection",
+    "http-response-splitting": "crlf-injection",
+    "email-injection": "email-injection",
+    "smtp-injection": "email-injection",
+    "email-header-injection": "email-injection",
+    "cors-misconfiguration": "cors-misconfiguration",
+    "cors": "cors-misconfiguration",
+    "cors-misconfig": "cors-misconfiguration",
+    "prototype-pollution": "prototype-pollution",
+    "proto-pollution": "prototype-pollution",
+    "prototype": "prototype-pollution",
+    "dom-xss-sinks": "dom-xss-sinks",
+    "dom-based-xss": "dom-xss-sinks",
+    "dom-sinks": "dom-xss-sinks",
+    "postmessage-security": "postmessage-security",
+    "postmessage": "postmessage-security",
+    "window-messaging": "postmessage-security",
+    "clickjacking": "clickjacking",
+    "ui-redressing": "clickjacking",
+    "frame-injection": "clickjacking",
+    "cache-poisoning": "cache-poisoning",
+    "web-cache-poisoning": "cache-poisoning",
+    "cache-deception": "cache-poisoning",
+    "host-header-injection": "host-header-injection",
+    "host-header": "host-header-injection",
+    "host-injection": "host-header-injection",
+    "request-smuggling": "request-smuggling",
+    "http-request-smuggling": "request-smuggling",
+    "http-desync": "request-smuggling",
+    "smuggling": "request-smuggling",
+    "websocket-security": "websocket-security",
+    "websocket": "websocket-security",
+    "cswsh": "websocket-security",
+    "saml": "saml",
+    "saml-sso": "saml",
+    "saml-injection": "saml",
+    "mfa-otp": "mfa-otp",
+    "mfa": "mfa-otp",
+    "otp": "mfa-otp",
+    "2fa": "mfa-otp",
+    "password-reset": "password-reset",
+    "forgot-password": "password-reset",
+    "reset-token": "password-reset",
+    "session-management": "session-management",
+    "session": "session-management",
+    "session-fixation": "session-management",
+    "account-takeover-chains": "account-takeover-chains",
+    "ato": "account-takeover-chains",
+    "account-takeover": "account-takeover-chains",
+    "bfla": "bfla",
+    "broken-function-level-authorization": "bfla",
+    "function-level-authz": "bfla",
+    "mass-assignment": "mass-assignment",
+    "autobinding": "mass-assignment",
+    "parameter-binding": "mass-assignment",
+    "tenant-isolation": "tenant-isolation",
+    "multi-tenancy": "tenant-isolation",
+    "cross-tenant": "tenant-isolation",
+    "js-deep-analysis": "js-deep-analysis",
+    "js-analysis": "js-deep-analysis",
+    "javascript-analysis": "js-deep-analysis",
+    "source-map-analysis": "js-deep-analysis",
+    "parameter-discovery": "parameter-discovery",
+    "param-mining": "parameter-discovery",
+    "parameter-analysis-and-guessing": "parameter-discovery",
+    "param-discovery": "parameter-discovery",
+    "content-discovery": "content-discovery",
+    "dir-brute": "content-discovery",
+    "path-discovery": "content-discovery",
+    "forced-browsing": "content-discovery",
+    "tech-fingerprint": "tech-fingerprint",
+    "fingerprinting": "tech-fingerprint",
+    "tech-detection": "tech-fingerprint",
+    "cloud-storage": "cloud-storage",
+    "s3": "cloud-storage",
+    "bucket": "cloud-storage",
+    "blob-storage": "cloud-storage",
+    "cloud-iam": "cloud-iam",
+    "iam": "cloud-iam",
+    "metadata-service": "cloud-iam",
+    "instance-metadata": "cloud-iam",
+    "llm-ai-security": "llm-ai-security",
+    "prompt-injection": "llm-ai-security",
+    "llm-security": "llm-ai-security",
+    "ai-security": "llm-ai-security",
+    "mobile-api": "mobile-api",
+    "mobile": "mobile-api",
+    "api-mobile": "mobile-api",
+    "evidence-packaging": "evidence-packaging",
+    "evidence-pack": "evidence-packaging",
+    "poc-packaging": "evidence-packaging",
+    "report-writing": "report-writing",
+    "writeup": "report-writing",
+    "disclosure-report": "report-writing"
   },
   "routes": {
     "start": [
@@ -445,7 +1176,9 @@
       "recon",
       "subdomain-enumeration",
       "dorking",
-      "subdomain-takeover"
+      "subdomain-takeover",
+      "content-discovery",
+      "tech-fingerprint"
     ],
     "web": [
       "xss",
@@ -453,7 +1186,9 @@
       "ssrf",
       "idor",
       "csrf",
-      "open-redirect"
+      "open-redirect",
+      "cors-misconfiguration",
+      "dom-xss-sinks"
     ],
     "api": [
       "api-testing",
@@ -461,30 +1196,59 @@
       "idor",
       "auth-bypass",
       "jwt",
-      "business-logic"
+      "business-logic",
+      "bfla",
+      "mass-assignment",
+      "mobile-api"
     ],
     "auth": [
       "auth-bypass",
       "jwt",
       "oauth",
-      "csrf"
+      "csrf",
+      "saml",
+      "mfa-otp",
+      "password-reset",
+      "session-management",
+      "account-takeover-chains"
     ],
     "injection": [
       "sqli",
       "ssti",
       "lfi",
-      "ssrf"
+      "ssrf",
+      "xxe",
+      "command-injection",
+      "nosql-injection",
+      "ldap-injection",
+      "deserialization",
+      "crlf-injection",
+      "email-injection",
+      "prototype-pollution"
     ],
     "client-side": [
       "xss",
       "csrf",
-      "open-redirect"
+      "open-redirect",
+      "cors-misconfiguration",
+      "prototype-pollution",
+      "dom-xss-sinks",
+      "postmessage-security",
+      "clickjacking",
+      "websocket-security"
     ],
     "server-side": [
       "sqli",
       "ssrf",
       "ssti",
-      "lfi"
+      "lfi",
+      "command-injection",
+      "deserialization",
+      "xxe",
+      "crlf-injection",
+      "cache-poisoning",
+      "host-header-injection",
+      "request-smuggling"
     ],
     "concurrency": [
       "race-condition"
@@ -492,7 +1256,10 @@
     "logic": [
       "business-logic",
       "idor",
-      "race-condition"
+      "race-condition",
+      "bfla",
+      "mass-assignment",
+      "tenant-isolation"
     ],
     "upload": [
       "file-upload",
@@ -511,7 +1278,11 @@
       "ssti",
       "lfi",
       "auth-bypass",
-      "file-upload"
+      "file-upload",
+      "command-injection",
+      "deserialization",
+      "xxe",
+      "account-takeover-chains"
     ],
     "full": [
       "recon",
@@ -533,7 +1304,82 @@
       "open-redirect",
       "race-condition",
       "business-logic",
+      "file-upload",
+      "xxe",
+      "command-injection",
+      "nosql-injection",
+      "ldap-injection",
+      "deserialization",
+      "crlf-injection",
+      "email-injection",
+      "cors-misconfiguration",
+      "prototype-pollution",
+      "dom-xss-sinks",
+      "postmessage-security",
+      "clickjacking",
+      "cache-poisoning",
+      "host-header-injection",
+      "request-smuggling",
+      "websocket-security",
+      "saml",
+      "mfa-otp",
+      "password-reset",
+      "session-management",
+      "account-takeover-chains",
+      "bfla",
+      "mass-assignment",
+      "tenant-isolation",
+      "js-deep-analysis",
+      "parameter-discovery",
+      "content-discovery",
+      "tech-fingerprint",
+      "cloud-storage",
+      "cloud-iam",
+      "llm-ai-security",
+      "mobile-api",
+      "evidence-packaging",
+      "report-writing"
+    ],
+    "parser": [
+      "xxe",
+      "deserialization",
+      "lfi",
       "file-upload"
+    ],
+    "edge": [
+      "cache-poisoning",
+      "host-header-injection",
+      "request-smuggling",
+      "websocket-security"
+    ],
+    "identity": [
+      "saml",
+      "mfa-otp",
+      "password-reset",
+      "session-management",
+      "account-takeover-chains"
+    ],
+    "authz": [
+      "idor",
+      "bfla",
+      "mass-assignment",
+      "tenant-isolation"
+    ],
+    "discovery": [
+      "js-deep-analysis",
+      "parameter-discovery",
+      "content-discovery",
+      "tech-fingerprint"
+    ],
+    "cloud": [
+      "cloud-storage",
+      "cloud-iam",
+      "llm-ai-security",
+      "mobile-api"
+    ],
+    "reporting": [
+      "evidence-packaging",
+      "report-writing"
     ]
   },
   "agents": {
