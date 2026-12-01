@@ -26,10 +26,13 @@ class TestRegistryIntegrity(unittest.TestCase):
         self.assertEqual(problems, [], f"registry problems: {problems}")
 
     def test_skill_count_within_budget(self):
-        # Budget raised from 20 for the platform upgrade (target ~45 classes).
+        # Budget raised from 20 for the platform upgrade. Target was ~45
+        # classes; the enumerated recon/exploit/edge/identity/authz/discovery/
+        # cloud/reporting groups land at 54. Ceiling is a runaway guard, not a
+        # cap on intentional growth — raise it only when adding real skills.
         n = len(self.registry["skills"])
         self.assertGreaterEqual(n, 10)
-        self.assertLessEqual(n, 50)
+        self.assertLessEqual(n, 60)
 
     def test_every_skill_route_reachable(self):
         # Audit A6: every skill must be reachable via at least one route

@@ -783,6 +783,190 @@
         "access-control",
         "data-exposure"
       ]
+    },
+    "js-deep-analysis": {
+      "name": "JS Deep Analysis",
+      "file": "skills/js-deep-analysis.md",
+      "phase": "exploit",
+      "severity": "medium",
+      "aliases": [
+        "js-deep-analysis",
+        "js-analysis",
+        "javascript-analysis",
+        "source-map-analysis"
+      ],
+      "tags": [
+        "discovery",
+        "javascript",
+        "source-maps",
+        "endpoints",
+        "secrets"
+      ]
+    },
+    "parameter-discovery": {
+      "name": "Parameter Discovery",
+      "file": "skills/parameter-discovery.md",
+      "phase": "exploit",
+      "severity": "low",
+      "aliases": [
+        "parameter-discovery",
+        "param-mining",
+        "parameter-analysis-and-guessing",
+        "param-discovery"
+      ],
+      "tags": [
+        "discovery",
+        "parameters",
+        "fuzzing",
+        "api",
+        "hidden-params"
+      ]
+    },
+    "content-discovery": {
+      "name": "Content Discovery",
+      "file": "skills/content-discovery.md",
+      "phase": "recon",
+      "severity": "info",
+      "aliases": [
+        "content-discovery",
+        "dir-brute",
+        "path-discovery",
+        "forced-browsing"
+      ],
+      "tags": [
+        "discovery",
+        "recon",
+        "fuzzing",
+        "paths",
+        "hidden-endpoints"
+      ]
+    },
+    "tech-fingerprint": {
+      "name": "Technology Fingerprinting",
+      "file": "skills/tech-fingerprint.md",
+      "phase": "recon",
+      "severity": "info",
+      "aliases": [
+        "tech-fingerprint",
+        "fingerprinting",
+        "tech-detection"
+      ],
+      "tags": [
+        "discovery",
+        "recon",
+        "fingerprint",
+        "stack",
+        "waf"
+      ]
+    },
+    "cloud-storage": {
+      "name": "Cloud Storage Exposure",
+      "file": "skills/cloud-storage.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "cloud-storage",
+        "s3",
+        "bucket",
+        "blob-storage"
+      ],
+      "tags": [
+        "cloud",
+        "storage",
+        "s3",
+        "misconfiguration",
+        "data-exposure"
+      ]
+    },
+    "cloud-iam": {
+      "name": "Cloud IAM & Metadata",
+      "file": "skills/cloud-iam.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "cloud-iam",
+        "iam",
+        "metadata-service",
+        "instance-metadata"
+      ],
+      "tags": [
+        "cloud",
+        "iam",
+        "metadata",
+        "credentials",
+        "ssrf"
+      ]
+    },
+    "llm-ai-security": {
+      "name": "LLM / AI Security",
+      "file": "skills/llm-ai-security.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "llm-ai-security",
+        "prompt-injection",
+        "llm-security",
+        "ai-security"
+      ],
+      "tags": [
+        "ai",
+        "llm",
+        "prompt-injection",
+        "agents",
+        "injection"
+      ]
+    },
+    "mobile-api": {
+      "name": "Mobile API Testing",
+      "file": "skills/mobile-api.md",
+      "phase": "exploit",
+      "severity": "medium",
+      "aliases": [
+        "mobile-api",
+        "mobile",
+        "api-mobile"
+      ],
+      "tags": [
+        "mobile",
+        "api",
+        "endpoints",
+        "authz",
+        "secrets"
+      ]
+    },
+    "evidence-packaging": {
+      "name": "Evidence Packaging",
+      "file": "skills/evidence-packaging.md",
+      "phase": "recon",
+      "severity": "info",
+      "aliases": [
+        "evidence-packaging",
+        "evidence-pack",
+        "poc-packaging"
+      ],
+      "tags": [
+        "reporting",
+        "evidence",
+        "poc",
+        "hygiene"
+      ]
+    },
+    "report-writing": {
+      "name": "Report Writing",
+      "file": "skills/report-writing.md",
+      "phase": "recon",
+      "severity": "info",
+      "aliases": [
+        "report-writing",
+        "writeup",
+        "disclosure-report"
+      ],
+      "tags": [
+        "reporting",
+        "writeup",
+        "disclosure",
+        "triage"
+      ]
     }
   },
   "aliases": {
@@ -939,7 +1123,43 @@
     "parameter-binding": "mass-assignment",
     "tenant-isolation": "tenant-isolation",
     "multi-tenancy": "tenant-isolation",
-    "cross-tenant": "tenant-isolation"
+    "cross-tenant": "tenant-isolation",
+    "js-deep-analysis": "js-deep-analysis",
+    "js-analysis": "js-deep-analysis",
+    "javascript-analysis": "js-deep-analysis",
+    "source-map-analysis": "js-deep-analysis",
+    "parameter-discovery": "parameter-discovery",
+    "param-mining": "parameter-discovery",
+    "parameter-analysis-and-guessing": "parameter-discovery",
+    "param-discovery": "parameter-discovery",
+    "content-discovery": "content-discovery",
+    "dir-brute": "content-discovery",
+    "path-discovery": "content-discovery",
+    "forced-browsing": "content-discovery",
+    "tech-fingerprint": "tech-fingerprint",
+    "fingerprinting": "tech-fingerprint",
+    "tech-detection": "tech-fingerprint",
+    "cloud-storage": "cloud-storage",
+    "s3": "cloud-storage",
+    "bucket": "cloud-storage",
+    "blob-storage": "cloud-storage",
+    "cloud-iam": "cloud-iam",
+    "iam": "cloud-iam",
+    "metadata-service": "cloud-iam",
+    "instance-metadata": "cloud-iam",
+    "llm-ai-security": "llm-ai-security",
+    "prompt-injection": "llm-ai-security",
+    "llm-security": "llm-ai-security",
+    "ai-security": "llm-ai-security",
+    "mobile-api": "mobile-api",
+    "mobile": "mobile-api",
+    "api-mobile": "mobile-api",
+    "evidence-packaging": "evidence-packaging",
+    "evidence-pack": "evidence-packaging",
+    "poc-packaging": "evidence-packaging",
+    "report-writing": "report-writing",
+    "writeup": "report-writing",
+    "disclosure-report": "report-writing"
   },
   "routes": {
     "start": [
@@ -956,7 +1176,9 @@
       "recon",
       "subdomain-enumeration",
       "dorking",
-      "subdomain-takeover"
+      "subdomain-takeover",
+      "content-discovery",
+      "tech-fingerprint"
     ],
     "web": [
       "xss",
@@ -976,7 +1198,8 @@
       "jwt",
       "business-logic",
       "bfla",
-      "mass-assignment"
+      "mass-assignment",
+      "mobile-api"
     ],
     "auth": [
       "auth-bypass",
@@ -1105,7 +1328,17 @@
       "account-takeover-chains",
       "bfla",
       "mass-assignment",
-      "tenant-isolation"
+      "tenant-isolation",
+      "js-deep-analysis",
+      "parameter-discovery",
+      "content-discovery",
+      "tech-fingerprint",
+      "cloud-storage",
+      "cloud-iam",
+      "llm-ai-security",
+      "mobile-api",
+      "evidence-packaging",
+      "report-writing"
     ],
     "parser": [
       "xxe",
@@ -1131,6 +1364,22 @@
       "bfla",
       "mass-assignment",
       "tenant-isolation"
+    ],
+    "discovery": [
+      "js-deep-analysis",
+      "parameter-discovery",
+      "content-discovery",
+      "tech-fingerprint"
+    ],
+    "cloud": [
+      "cloud-storage",
+      "cloud-iam",
+      "llm-ai-security",
+      "mobile-api"
+    ],
+    "reporting": [
+      "evidence-packaging",
+      "report-writing"
     ]
   },
   "agents": {
