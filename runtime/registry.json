@@ -347,6 +347,134 @@
         "filesystem",
         "rce"
       ]
+    },
+    "xxe": {
+      "name": "XML External Entity",
+      "file": "skills/xxe.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "xxe",
+        "xml-external-entity",
+        "xxe-injection"
+      ],
+      "tags": [
+        "injection",
+        "parser",
+        "xml",
+        "file-read",
+        "server-side",
+        "oob"
+      ]
+    },
+    "command-injection": {
+      "name": "OS Command Injection",
+      "file": "skills/command-injection.md",
+      "phase": "exploit",
+      "severity": "critical",
+      "aliases": [
+        "command-injection",
+        "cmdi",
+        "os-command-injection"
+      ],
+      "tags": [
+        "injection",
+        "rce",
+        "command",
+        "server-side",
+        "shell"
+      ]
+    },
+    "nosql-injection": {
+      "name": "NoSQL Injection",
+      "file": "skills/nosql-injection.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "nosql-injection",
+        "nosql",
+        "nosqli"
+      ],
+      "tags": [
+        "injection",
+        "nosql",
+        "database",
+        "api",
+        "auth"
+      ]
+    },
+    "ldap-injection": {
+      "name": "LDAP Injection",
+      "file": "skills/ldap-injection.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "ldap-injection",
+        "ldap",
+        "ldapi"
+      ],
+      "tags": [
+        "injection",
+        "ldap",
+        "directory",
+        "auth",
+        "enterprise"
+      ]
+    },
+    "deserialization": {
+      "name": "Insecure Deserialization",
+      "file": "skills/deserialization.md",
+      "phase": "exploit",
+      "severity": "critical",
+      "aliases": [
+        "deserialization",
+        "insecure-deserialization",
+        "object-injection"
+      ],
+      "tags": [
+        "injection",
+        "deserialization",
+        "rce",
+        "parser",
+        "server-side"
+      ]
+    },
+    "crlf-injection": {
+      "name": "CRLF Injection",
+      "file": "skills/crlf-injection.md",
+      "phase": "exploit",
+      "severity": "medium",
+      "aliases": [
+        "crlf-injection",
+        "crlf",
+        "response-splitting",
+        "http-response-splitting"
+      ],
+      "tags": [
+        "injection",
+        "crlf",
+        "headers",
+        "response-splitting",
+        "client-side"
+      ]
+    },
+    "email-injection": {
+      "name": "Email Header / SMTP Injection",
+      "file": "skills/email-injection.md",
+      "phase": "exploit",
+      "severity": "medium",
+      "aliases": [
+        "email-injection",
+        "smtp-injection",
+        "email-header-injection"
+      ],
+      "tags": [
+        "injection",
+        "email",
+        "smtp",
+        "headers",
+        "workflow"
+      ]
     }
   },
   "aliases": {
@@ -428,7 +556,29 @@
     "open-redirect": "open-redirect",
     "race-condition": "race-condition",
     "business-logic": "business-logic",
-    "file-upload": "file-upload"
+    "file-upload": "file-upload",
+    "xxe": "xxe",
+    "xml-external-entity": "xxe",
+    "xxe-injection": "xxe",
+    "command-injection": "command-injection",
+    "cmdi": "command-injection",
+    "os-command-injection": "command-injection",
+    "nosql-injection": "nosql-injection",
+    "nosql": "nosql-injection",
+    "nosqli": "nosql-injection",
+    "ldap-injection": "ldap-injection",
+    "ldap": "ldap-injection",
+    "ldapi": "ldap-injection",
+    "deserialization": "deserialization",
+    "insecure-deserialization": "deserialization",
+    "object-injection": "deserialization",
+    "crlf-injection": "crlf-injection",
+    "crlf": "crlf-injection",
+    "response-splitting": "crlf-injection",
+    "http-response-splitting": "crlf-injection",
+    "email-injection": "email-injection",
+    "smtp-injection": "email-injection",
+    "email-header-injection": "email-injection"
   },
   "routes": {
     "start": [
@@ -473,7 +623,14 @@
       "sqli",
       "ssti",
       "lfi",
-      "ssrf"
+      "ssrf",
+      "xxe",
+      "command-injection",
+      "nosql-injection",
+      "ldap-injection",
+      "deserialization",
+      "crlf-injection",
+      "email-injection"
     ],
     "client-side": [
       "xss",
@@ -484,7 +641,11 @@
       "sqli",
       "ssrf",
       "ssti",
-      "lfi"
+      "lfi",
+      "command-injection",
+      "deserialization",
+      "xxe",
+      "crlf-injection"
     ],
     "concurrency": [
       "race-condition"
@@ -511,7 +672,10 @@
       "ssti",
       "lfi",
       "auth-bypass",
-      "file-upload"
+      "file-upload",
+      "command-injection",
+      "deserialization",
+      "xxe"
     ],
     "full": [
       "recon",
@@ -533,6 +697,19 @@
       "open-redirect",
       "race-condition",
       "business-logic",
+      "file-upload",
+      "xxe",
+      "command-injection",
+      "nosql-injection",
+      "ldap-injection",
+      "deserialization",
+      "crlf-injection",
+      "email-injection"
+    ],
+    "parser": [
+      "xxe",
+      "deserialization",
+      "lfi",
       "file-upload"
     ]
   },
