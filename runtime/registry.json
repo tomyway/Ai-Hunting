@@ -475,6 +475,169 @@
         "headers",
         "workflow"
       ]
+    },
+    "cors-misconfiguration": {
+      "name": "CORS Misconfiguration",
+      "file": "skills/cors-misconfiguration.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "cors-misconfiguration",
+        "cors",
+        "cors-misconfig"
+      ],
+      "tags": [
+        "client-side",
+        "cors",
+        "headers",
+        "api",
+        "cross-origin"
+      ]
+    },
+    "prototype-pollution": {
+      "name": "Prototype Pollution",
+      "file": "skills/prototype-pollution.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "prototype-pollution",
+        "proto-pollution",
+        "prototype"
+      ],
+      "tags": [
+        "client-side",
+        "javascript",
+        "prototype-pollution",
+        "injection",
+        "node"
+      ]
+    },
+    "dom-xss-sinks": {
+      "name": "DOM XSS Sinks",
+      "file": "skills/dom-xss-sinks.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "dom-xss-sinks",
+        "dom-based-xss",
+        "dom-sinks"
+      ],
+      "tags": [
+        "client-side",
+        "xss",
+        "dom",
+        "javascript",
+        "sinks"
+      ]
+    },
+    "postmessage-security": {
+      "name": "postMessage Security",
+      "file": "skills/postmessage-security.md",
+      "phase": "exploit",
+      "severity": "medium",
+      "aliases": [
+        "postmessage-security",
+        "postmessage",
+        "window-messaging"
+      ],
+      "tags": [
+        "client-side",
+        "postmessage",
+        "javascript",
+        "cross-origin",
+        "messaging"
+      ]
+    },
+    "clickjacking": {
+      "name": "Clickjacking",
+      "file": "skills/clickjacking.md",
+      "phase": "exploit",
+      "severity": "low",
+      "aliases": [
+        "clickjacking",
+        "ui-redressing",
+        "frame-injection"
+      ],
+      "tags": [
+        "client-side",
+        "clickjacking",
+        "ui-redress",
+        "headers",
+        "framing"
+      ]
+    },
+    "cache-poisoning": {
+      "name": "Web Cache Poisoning",
+      "file": "skills/cache-poisoning.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "cache-poisoning",
+        "web-cache-poisoning",
+        "cache-deception"
+      ],
+      "tags": [
+        "infrastructure",
+        "cache",
+        "headers",
+        "edge",
+        "server-side"
+      ]
+    },
+    "host-header-injection": {
+      "name": "Host Header Injection",
+      "file": "skills/host-header-injection.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "host-header-injection",
+        "host-header",
+        "host-injection"
+      ],
+      "tags": [
+        "infrastructure",
+        "host-header",
+        "headers",
+        "server-side",
+        "edge"
+      ]
+    },
+    "request-smuggling": {
+      "name": "HTTP Request Smuggling",
+      "file": "skills/request-smuggling.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "request-smuggling",
+        "http-request-smuggling",
+        "http-desync",
+        "smuggling"
+      ],
+      "tags": [
+        "infrastructure",
+        "request-smuggling",
+        "desync",
+        "edge",
+        "server-side"
+      ]
+    },
+    "websocket-security": {
+      "name": "WebSocket Security",
+      "file": "skills/websocket-security.md",
+      "phase": "exploit",
+      "severity": "medium",
+      "aliases": [
+        "websocket-security",
+        "websocket",
+        "cswsh"
+      ],
+      "tags": [
+        "infrastructure",
+        "websocket",
+        "realtime",
+        "client-side",
+        "server-side"
+      ]
     }
   },
   "aliases": {
@@ -578,7 +741,35 @@
     "http-response-splitting": "crlf-injection",
     "email-injection": "email-injection",
     "smtp-injection": "email-injection",
-    "email-header-injection": "email-injection"
+    "email-header-injection": "email-injection",
+    "cors-misconfiguration": "cors-misconfiguration",
+    "cors": "cors-misconfiguration",
+    "cors-misconfig": "cors-misconfiguration",
+    "prototype-pollution": "prototype-pollution",
+    "proto-pollution": "prototype-pollution",
+    "prototype": "prototype-pollution",
+    "dom-xss-sinks": "dom-xss-sinks",
+    "dom-based-xss": "dom-xss-sinks",
+    "dom-sinks": "dom-xss-sinks",
+    "postmessage-security": "postmessage-security",
+    "postmessage": "postmessage-security",
+    "window-messaging": "postmessage-security",
+    "clickjacking": "clickjacking",
+    "ui-redressing": "clickjacking",
+    "frame-injection": "clickjacking",
+    "cache-poisoning": "cache-poisoning",
+    "web-cache-poisoning": "cache-poisoning",
+    "cache-deception": "cache-poisoning",
+    "host-header-injection": "host-header-injection",
+    "host-header": "host-header-injection",
+    "host-injection": "host-header-injection",
+    "request-smuggling": "request-smuggling",
+    "http-request-smuggling": "request-smuggling",
+    "http-desync": "request-smuggling",
+    "smuggling": "request-smuggling",
+    "websocket-security": "websocket-security",
+    "websocket": "websocket-security",
+    "cswsh": "websocket-security"
   },
   "routes": {
     "start": [
@@ -603,7 +794,9 @@
       "ssrf",
       "idor",
       "csrf",
-      "open-redirect"
+      "open-redirect",
+      "cors-misconfiguration",
+      "dom-xss-sinks"
     ],
     "api": [
       "api-testing",
@@ -630,12 +823,19 @@
       "ldap-injection",
       "deserialization",
       "crlf-injection",
-      "email-injection"
+      "email-injection",
+      "prototype-pollution"
     ],
     "client-side": [
       "xss",
       "csrf",
-      "open-redirect"
+      "open-redirect",
+      "cors-misconfiguration",
+      "prototype-pollution",
+      "dom-xss-sinks",
+      "postmessage-security",
+      "clickjacking",
+      "websocket-security"
     ],
     "server-side": [
       "sqli",
@@ -645,7 +845,10 @@
       "command-injection",
       "deserialization",
       "xxe",
-      "crlf-injection"
+      "crlf-injection",
+      "cache-poisoning",
+      "host-header-injection",
+      "request-smuggling"
     ],
     "concurrency": [
       "race-condition"
@@ -704,13 +907,28 @@
       "ldap-injection",
       "deserialization",
       "crlf-injection",
-      "email-injection"
+      "email-injection",
+      "cors-misconfiguration",
+      "prototype-pollution",
+      "dom-xss-sinks",
+      "postmessage-security",
+      "clickjacking",
+      "cache-poisoning",
+      "host-header-injection",
+      "request-smuggling",
+      "websocket-security"
     ],
     "parser": [
       "xxe",
       "deserialization",
       "lfi",
       "file-upload"
+    ],
+    "edge": [
+      "cache-poisoning",
+      "host-header-injection",
+      "request-smuggling",
+      "websocket-security"
     ]
   },
   "agents": {

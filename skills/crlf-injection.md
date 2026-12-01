@@ -78,4 +78,4 @@ poisoning, → header-based auth confusion. See [[open-redirect]], [[xss]],
 ## Related skills
 - [[open-redirect]]
 - [[xss]]
-- [[http-request-smuggling]]
+- [[request-smuggling]]
