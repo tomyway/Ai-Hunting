@@ -14,8 +14,17 @@ capture, and Python for the learning engine. This guide gets it running.
 
 ## Quick start (recommended: Kali on WSL2)
 
+**Windows one-shot** — in an elevated PowerShell (Run as administrator), from the repo folder:
+
 ```powershell
-# On Windows (PowerShell, once):
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+`setup.ps1` stops the PC from sleeping, installs Kali on WSL2 if needed, then runs the
+Kali-side `setup.sh` for you. (If Windows asks for a reboot during the Kali install,
+reboot and re-run it.) To do the Windows part by hand instead:
+
+```powershell
 wsl --install -d kali-linux
 ```
 
