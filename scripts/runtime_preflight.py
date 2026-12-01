@@ -82,14 +82,37 @@ COMMANDS = [
     "hunt", "scan", "recon", "dorking", "understand", "update", "report", "mindmap",
 ]
 
+# Gitignored runtime dirs that are created on demand. A fresh clone does not
+# carry their contents, so the boot gate self-heals them before checking — this
+# is what keeps a bare `git clone` (and CI) booting without a manual mkdir.
+RUNTIME_DIRS = [
+    "logs/sessions",
+    "logs/runs",
+]
+
 
 def report(msg: str, quiet: bool) -> None:
     if not quiet:
         print(msg)
 
 
+def ensure_runtime_dirs() -> list[str]:
+    """Create the gitignored runtime log dirs if missing. Returns the dirs created."""
+    created: list[str] = []
+    for rel in RUNTIME_DIRS:
+        path = ROOT / rel
+        if not path.is_dir():
+            path.mkdir(parents=True, exist_ok=True)
+            created.append(rel)
+    return created
+
+
 def run_gate(quiet: bool = False) -> list[str]:
     problems: list[str] = []
+
+    # Self-heal runtime dirs first so a fresh clone / CI boots deterministically.
+    for rel in ensure_runtime_dirs():
+        report(f"[ok] created runtime dir: {rel}", quiet)
 
     for rel in REQUIRED_FILES:
         if not (ROOT / rel).exists():
