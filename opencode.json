@@ -6,6 +6,23 @@
       "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
       "enabled": true,
       "env": {}
+    },
+    "servers": {
+      "hexstrike": {
+        "type": "local",
+        "command": [
+          "C:\\Users\\ronny\\hexstrike-ai\\venv\\Scripts\\python.exe",
+          "C:\\Users\\ronny\\hexstrike-ai\\hexstrike_mcp.py",
+          "--server",
+          "http://127.0.0.1:8888"
+        ],
+        "cwd": "C:\\Users\\ronny\\hexstrike-ai",
+        "protocol": "legacy",
+        "environment": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8"
+        }
+      }
     }
   },
   "instructions": ["AGENTS.md"],
@@ -13,6 +30,7 @@
     "default": {
       "tools": {
         "chrome-devtools_*": true,
+        "hexstrike_*": true,
         "bash": true,
         "read": true,
         "write": true,
