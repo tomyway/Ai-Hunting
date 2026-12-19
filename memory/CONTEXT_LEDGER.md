@@ -57,3 +57,5 @@ Pipe-delimited, ~3-5 lines per meaningful action:
 | _(none)_ | | |2026-10-01|recon-agent|pentest-ground.com:81|boot: tech fingerprint nginx/1.31.6, CORS *, SessionID cookie; 8 root files 404; WAF/CDN none; pages all 200; DNS 178.79.134.182|summary returned to orchestrator
 dorking-agent|pentest-ground.com|passive OSINT done: services map (6 apps), X-Auth-Token, Wayback /documents + /private-dev surfaces, GitHub examples|high-confidence|2026-10-01
 | 2026-10-01T14:45Z | hunt | pentest-ground.com | understand-agent mapping (NO testing) | home/login/blog/contact/post | Flask+nginx:81; SessionID cookie NO HttpOnly/Secure/SameSite (value 'encrypted-session-id'); CORS *; leaked routes /create /search; anon Edit links /1/edit /2/edit; contact form blind-SQLi TODO comment + hidden rick.astley@youtube.com; no owned account -> login flow documented only | testing/pentest-ground.com/pentest-ground.com/notes/understanding.md |
+
+| amend | AGENTS.md amendment §9 | added opt-in + scope-locked rule for external MCP tool servers (HexStrike); config entry disabled by default; see docs/HEXSTRIKE_MCP.md | 2026-12-19 |

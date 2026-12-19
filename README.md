@@ -134,6 +134,7 @@ Per-case detail: [evals/REPORT.md](evals/REPORT.md). Metrics history:
 | [docs/ADDING_SKILLS.md](docs/ADDING_SKILLS.md) | how to author a skill playbook |
 | [docs/OPERATIONS.md](docs/OPERATIONS.md) | boot, hunt, update, backup/restore, incident runbook |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | common failures and fixes |
+| [docs/HEXSTRIKE_MCP.md](docs/HEXSTRIKE_MCP.md) | wire the HexStrike AI MCP server into opencode (opt-in) |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | before/after metrics per phase |
 | [docs/RISK_REGISTER.md](docs/RISK_REGISTER.md) | residual risks + mitigations |
 | [SETUP.md](SETUP.md) | host bootstrap (Kali/WSL, VPS) |
