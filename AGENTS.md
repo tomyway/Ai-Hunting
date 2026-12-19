@@ -152,13 +152,15 @@
   GATE.
 - Log every spawn/result/failure in `memory/CONTEXT_LEDGER.md` — summaries
   only, never full contexts.
-- **External MCP tool servers (e.g. HexStrike AI):** opt-in ONLY — disabled in
-  `opencode.json` by default, enabled manually per `docs/HEXSTRIKE_MCP.md`. Any
-  tool reached through them is still bound by Scope Lock (§3) and the
-  authorization rule: run **only** against hosts/paths the user is explicitly
-  authorized to test (bug-bounty program in scope, or own lab). Never point an
-  external tool at a target outside the locked scope. Read the doc before
-  enabling.
+- **External MCP tool servers (e.g. HexStrike AI):** declared under
+  `opencode.json` → `mcp.servers`, and reachable only while the operator also
+  runs the external server process (`hexstrike_server.py`) — nothing fires on
+  its own. Any tool reached through them is still bound by Scope Lock (§3) and
+  the authorization rule: run **only** against hosts/paths the user is
+  explicitly authorized to test (bug-bounty program in scope, or own lab).
+  Never point an external tool at a target outside the locked scope. To turn a
+  server off, set `"disabled": true` on its entry (or remove it). Setup +
+  enable/disable: `docs/HEXSTRIKE_MCP.md`.
 
 ## 10. Exploitability Gates (finding state machine)
 

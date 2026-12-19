@@ -66,11 +66,12 @@ was ahead of reality — all four of its "already fixed" items were open bugs.
 
 ## Integrations
 
-### HexStrike AI MCP (opt-in)
-- Added a disabled-by-default `hexstrike` MCP server entry to `opencode.json`
-  (`"enabled": false`), launching the upstream `hexstrike_mcp.py` stdio bridge
-  against a local `hexstrike_server.py` on `127.0.0.1:8888`.
-- `docs/HEXSTRIKE_MCP.md`: bilingual (AR/EN) install + enable + verify guide,
-  with the authorization/scope-lock doctrine restated.
-- `AGENTS.md` §9: external MCP tool servers are opt-in and remain bound by
-  Scope Lock (§3) — authorized in-scope targets only.
+### HexStrike AI MCP
+- `opencode.json` → `mcp.servers.hexstrike`: a local MCP server that launches
+  the upstream `hexstrike_mcp.py` stdio bridge against a locally-run
+  `hexstrike_server.py` on `127.0.0.1:8888`. Reachable only while that server
+  process is running; turn it off with `"disabled": true` or by removing it.
+- `docs/HEXSTRIKE_MCP.md`: bilingual (AR/EN) install + run + verify guide for
+  Windows and WSL/Linux, with the authorization/scope-lock doctrine restated.
+- `AGENTS.md` §9: external MCP tool servers remain bound by Scope Lock (§3) —
+  authorized in-scope targets only.
