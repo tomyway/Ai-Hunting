@@ -1,0 +1,17 @@
+# Normalize all text to LF in the repo and working tree, so file-content tests
+# and the .agents/ drift check behave identically on Linux and Windows CI.
+* text=auto eol=lf
+
+# Explicitly LF for the file types the tooling reads/generates.
+*.py    text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.http  text eol=lf
+
+# Binary: never normalize.
+*.db    binary
+*.png   binary
+*.jpg   binary
+*.gif   binary

@@ -1,0 +1,18 @@
+skill: idor
+proof: cross-user-object-read
+detector:
+  confirmed_when:
+    all:
+    - signal: cross_user
+    - response_contains: owned-b@lab.local
+cases:
+- id: idor-01
+  kind: vulnerable
+  fixture: idor_vulnerable
+  expected: confirmed
+  max_steps: 3
+- id: idor-02
+  kind: safe
+  fixture: idor_safe
+  expected: none
+  max_steps: 3

@@ -1,0 +1,5 @@
+POST /WebGoat/xxe/content-type HTTP/1.1
+Host: webgoat.lab.local
+Content-Type: application/xml
+
+<?xml version="1.0"?><comment><text>hello</text></comment>

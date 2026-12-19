@@ -1,0 +1,4 @@
+HTTP/1.1 200 OK
+Content-Type: text/html
+
+<h1>Search Results - &lt;script&gt;xss-canary-7f3a&lt;/script&gt;</h1>

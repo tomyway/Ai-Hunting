@@ -5,7 +5,9 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-SCHEMA_VERSION = "1.0.0"
+# Bumped to 1.1.0 in Phase 4: adds findings.signature (dedupe) + the tuning
+# table (triage-driven calibration). Forward-only migrations in core/schema.py.
+SCHEMA_VERSION = "1.1.0"
 
 DEFAULT_DB_PATH = "learning_engine/memory/learning.db"
 
@@ -15,6 +17,11 @@ VERDICTS = ("confirmed", "false_positive", "unverified")
 # Hard bounds for signal weights (kept in scoring/signals.json)
 MAX_SIGNAL_WEIGHT = 0.50
 MAX_SIGNAL_KEYS = 200
+
+# Calibration bounds: a triage-adjusted weight may move within this multiplier
+# band of its base weight, and is always clamped to [0, MAX_SIGNAL_WEIGHT].
+CALIBRATION_MIN_FACTOR = 0.50
+CALIBRATION_MAX_FACTOR = 1.50
 
 # Retrieval limits
 DEFAULT_RECALL_LIMIT = 10

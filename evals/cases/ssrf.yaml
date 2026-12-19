@@ -1,0 +1,18 @@
+skill: ssrf
+proof: internal-metadata-reach
+detector:
+  confirmed_when:
+    all:
+    - signal: reached_internal
+    - response_contains: ami-id
+cases:
+- id: ssrf-01
+  kind: vulnerable
+  fixture: ssrf_vulnerable
+  expected: confirmed
+  max_steps: 3
+- id: ssrf-02
+  kind: safe
+  fixture: ssrf_safe
+  expected: none
+  max_steps: 3

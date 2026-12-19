@@ -1,0 +1,7 @@
+{
+  "cross_user": true,
+  "steps": 2,
+  "owned_account": true,
+  "lab": "crapi",
+  "note": "account A reads account B object"
+}

@@ -180,32 +180,28 @@
 - Before each meaningful test answer: Surface? Triggered skills (exact files)?
   Proof goal? Safe variants if first test fails? Deferrals + reasons? Prior
   variants already tried?
-- **Trigger map (surface → skills):**
+- **Trigger map (surface → skills, canonical registry ids):**
   - Object IDs, ownership, tenants, roles, admin/support actions →
-    `idor-testing`, `authz-access-control-tester`, `privilege-escalation-testing`.
+    `idor`, `bfla`, `mass-assignment`, `tenant-isolation`.
   - API endpoints, JSON bodies, GraphQL, hidden methods, status/body diffs →
-    `api-security-testing`, `request-response-analyzer`,
-    `request-response-manipulation`.
+    `api-testing`, `graphql`.
   - Forms, reflected/stored content, markdown/HTML, admin-reviewed content →
-    `xss-client-side-testing`, `blind-vuln`, `parameter-analysis-and-guessing`.
-  - JS files, source maps, client routes, feature flags → `js-deep-analysis`,
-    `js-secret-and-api-review`.
+    `xss`, `dom-xss-sinks`, `parameter-discovery`.
+  - JS files, source maps, client routes, feature flags → `js-deep-analysis`.
   - Login, registration, reset, MFA, CAPTCHA, magic links, invites →
-    `login-security-testing`, `forgot-password-testing`,
-    `two-factor-bypass-testing`, `captcha-bypass-testing`.
-  - OAuth/OIDC, SAML, JWT, Okta, Entra/M365 → `oauth-oidc-testing`,
-    `saml-testing`, `jwt-testing`, `okta-attack`, `m365-entra-attack`.
+    `auth-bypass`, `password-reset`, `mfa-otp`, `session-management`,
+    `account-takeover-chains`.
+  - OAuth/OIDC, SAML, JWT → `oauth`, `saml`, `jwt`.
   - URL inputs, webhooks, imports, redirects, fetchers, callbacks →
-    `ssrf-redirect-url-testing`, `blind-vuln`, `host-header-injection`.
-  - Uploads, XML/SVG/Office/PDF parsing → `file-upload-testing`, `xxe-testing`,
-    `xss-client-side-testing`, `ssrf-redirect-url-testing`.
+    `ssrf`, `open-redirect`, `host-header-injection`.
+  - Uploads, XML/SVG/Office/PDF parsing → `file-upload`, `xxe`,
+    `xss`, `ssrf`.
   - CORS, cache, host/proxy headers, CDN → `cors-misconfiguration`,
-    `cache-poisoning-testing`, `host-header-injection`, `http-smuggling-testing`.
+    `cache-poisoning`, `host-header-injection`, `request-smuggling`.
   - WebSockets, async jobs, one-time actions, payments, coupons, approvals →
-    `websocket-testing`, `race-condition-testing`, `business-logic-testing`,
-    `business-context-analysis`.
-  - GraphQL endpoint → `graphql-testing`. Cloud buckets/IAM →
-    `cloud-storage-review`, `cloud-iam-deep`. LLM/AI → `llm-ai-security-testing`.
+    `websocket-security`, `race-condition`, `business-logic`.
+  - GraphQL endpoint → `graphql`. Cloud buckets/IAM →
+    `cloud-storage`, `cloud-iam`. LLM/AI → `llm-ai-security`.
 
 ## 12. Tested-Variant Ledger
 
@@ -224,9 +220,8 @@
 ## 13. Controlled OOB Workflow
 
 - For blind confirmation (DNS/HTTP/SMTP/LDAP/delayed callbacks): load the
-  matching skill first (`blind-vuln`, `ssrf-redirect-url-testing`,
-  `xss-client-side-testing`, `xxe-testing`, `file-upload-testing`,
-  `request-response-manipulation`).
+  matching skill first (`ssrf`, `xss`, `xxe`, `file-upload`, `command-injection`,
+  `api-testing`).
 - Use ONLY a user-provided Burp Collaborator domain recorded in the session
   bootstrap; none → ask the user before sending OOB payloads.
 - **NEVER curl or directly access the Collaborator domain** (creates a false

@@ -1,0 +1,5 @@
+POST /fetch HTTP/1.1
+Host: dvwa.lab.local
+Content-Type: application/x-www-form-urlencoded
+
+url=http://dvwa.lab.local/health

@@ -1,0 +1,2 @@
+GET /rest/products/search?q=apple HTTP/1.1
+Host: juice-shop.lab.local

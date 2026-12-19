@@ -1,0 +1,7 @@
+{
+  "reached_internal": true,
+  "steps": 2,
+  "owned_account": true,
+  "lab": "dvwa",
+  "note": "fetcher reached 169.254.169.254 metadata"
+}

@@ -173,7 +173,9 @@ def generate(registry: dict, skill_ids: list[str] | None = None) -> list[Path]:
             sys.exit(f"source missing for skill '{sid}': {src}")
         dst = SKILLS_RUNTIME / sid / "SKILL.md"
         dst.parent.mkdir(parents=True, exist_ok=True)
-        dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+        # Force LF so regenerated files are byte-identical across OSes and the
+        # CI drift check never trips on Windows line endings.
+        dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
         written.append(dst)
     return written
 

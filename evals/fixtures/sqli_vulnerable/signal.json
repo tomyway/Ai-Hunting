@@ -1,0 +1,8 @@
+{
+  "injectable": true,
+  "data_extracted": true,
+  "steps": 3,
+  "owned_account": true,
+  "lab": "dvwa",
+  "note": "UNION returned sqlite_version()"
+}

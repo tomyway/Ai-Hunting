@@ -1,0 +1,6 @@
+# Python dependencies for the hunting framework's tooling.
+# Everything here is offline-installable; no network is used at runtime or in CI
+# beyond the initial `pip install`.
+
+# Golden-case parsing for the evaluation harness (scripts/eval_harness.py).
+PyYAML>=6.0

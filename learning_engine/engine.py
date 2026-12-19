@@ -262,12 +262,32 @@ class LearningEngine:
                 out record_triage doc dict (with "verdict", "finding_id").
         """
         verdict = self.FEEDBACK_VERDICTS.get(feedback_type.lower(), "unverified")
-        return self.record_triage(
+        result = self.record_triage(
             finding_id=finding_id,
             verdict=verdict,
             reason=notes,
             reviewer=provenance or "session",
         )
+        # Calibration: nudge the weights of THIS finding's own signals from this
+        # one verdict. Strictly per-finding — no session-level aggregation.
+        self._calibrate_from_triage(finding_id, verdict)
+        return result
+
+    def _calibrate_from_triage(self, finding_id: str, verdict: str) -> dict:
+        import json as _json  # noqa: PLC0415
+        from .scoring.calibration import record_outcome  # noqa: PLC0415
+        from .scoring.engine import load_weights  # noqa: PLC0415
+
+        row = self._db().one(
+            "SELECT signals FROM findings WHERE finding_id = ?", (finding_id,)
+        )
+        if not row or not row.get("signals"):
+            return {}
+        try:
+            signals = _json.loads(row["signals"])
+        except (ValueError, TypeError):
+            return {}
+        return record_outcome(self._db(), signals, verdict, load_weights())
 
     # ---- Convenience ----------------------------------------------------
     def stats(self) -> dict:
@@ -290,9 +310,33 @@ class LearningEngine:
         return self.stats()
 
     def get_tuning(self) -> dict:
-        """Signal weights + policy (learning_engine/scoring/signals.json)."""
+        """Base signal weights + policy + triage-calibrated weights.
+
+        Every weight returned (base and calibrated) is guaranteed within
+        [0, 1]; calibrated weights never leave [0, MAX_SIGNAL_WEIGHT].
+        """
+        from .scoring.calibration import calibrated_weights  # noqa: PLC0415
         from .scoring.engine import load_policy, load_weights  # noqa: PLC0415
-        return {"weights": load_weights(), "policy": load_policy()}
+
+        base = load_weights()
+        return {
+            "weights": base,
+            "policy": load_policy(),
+            "calibrated": calibrated_weights(self._db(), base),
+        }
+
+    # ---- Export / import (JSONL, deterministic round-trip) --------------
+    def export_jsonl(self) -> str:
+        from .core.portability import export_jsonl  # noqa: PLC0415
+        return export_jsonl(self._db())
+
+    def import_jsonl(self, text: str) -> dict:
+        from .core.portability import import_jsonl  # noqa: PLC0415
+        return import_jsonl(self._db(), text)
+
+    def backup_db(self, dest=None):
+        """Online backup of the DB file. Returns the backup path."""
+        return self._db().backup(dest)
 
     def get_heatmap(self) -> dict:
         """Per-class signal occurrence counts."""

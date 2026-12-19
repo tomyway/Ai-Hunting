@@ -13,16 +13,26 @@ $ARGUMENTS
 
 **Exploit-first mandate:** The objective is a reproducible, high-impact vulnerability. Recon, OSINT, JS analysis, and fuzzing are bounded support work. Once a usable surface exists, resolve its skills and test it immediately; do not wait for a complete inventory or spend the session collecting data without an exploit attempt.
 
-## Step 0: Owned-Account Login — MANDATORY BEFORE EVERYTHING
+## Step 0: Owned-Account Login — CONDITIONAL
 
-**Do NOT start any recon, scope lock, fuzzing, or testing before the mail inbox is logged in.**
+Check for `login.md` at the workspace root first, then branch:
 
-1. Read `login.md` at the workspace root — it contains the login credentials and the exact Chrome MCP login steps.
+**CONFIGURED** — `login.md` exists and has real credentials (not the
+`login.md.example` placeholders):
+1. Read `login.md` — it contains the login credentials and the exact Chrome MCP login steps.
 2. Open the mail inbox via Chrome MCP (chrome-devtools-mcp / chrome browser tools): navigate to the mail URL, click "Sign in", select the sign-in tab, type the email and password from `login.md`, click Next until the inbox loads.
-3. Confirm the inbox is loaded before proceeding.
+3. Confirm the inbox is loaded before testing any surface that needs owned-email auth.
 4. If already logged in from a previous session, verify the inbox is open; do not re-login unnecessarily.
 
-**Email policy (applies to the whole hunt):**
+**UNCONFIGURED** — `login.md` is missing or still holds placeholders:
+- Do **NOT** block the hunt. Proceed with scope lock, recon, and all surfaces
+  that do not require an owned email.
+- **Defer only** the auth-dependent surfaces (registration, OTP/verification,
+  magic links, password-reset, email-delivery flows). Record the deferral and
+  the reason in `memory/CONTEXT_LEDGER.md`, and tell the user that `login.md`
+  (see `login.md.example`) is needed to cover those surfaces.
+
+**Email policy (whenever `login.md` is CONFIGURED):**
 - Use ONLY the owned account from `login.md`. Do NOT use temp-mail, guerrillamail, mohmal, or any other address.
 - Use this inbox for ALL account registration, verification codes, OTPs, magic links, reset links, and email delivery.
 - The agent HAS full access to this inbox — read codes/links directly from it, no need to ask the user.

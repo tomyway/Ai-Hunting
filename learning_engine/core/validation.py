@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 
 from .config import SEVERITIES, VERDICTS
 
 _ID_RE = re.compile(r"[^a-z0-9_.-]+")
 _FINDING_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_.-]*$")
+_WORD_RE = re.compile(r"[a-z0-9]+")
 
 
 def normalize_target(target: str) -> str:
@@ -52,6 +54,32 @@ def validate_verdict(verdict: str) -> str:
     if v not in VERDICTS:
         raise ValueError(f"verdict must be one of {VERDICTS}, got {v!r}")
     return v
+
+
+def normalize_title(title: str) -> str:
+    """Normalize a title for dedupe: lowercase, words only, drop pure-number
+    tokens (object ids), collapse whitespace. 'IDOR @ /api/orders/1002' and
+    '.../orders/1003' both normalize to 'idor api orders'."""
+    words = [w for w in _WORD_RE.findall(str(title or "").lower()) if not w.isdigit()]
+    return " ".join(words)
+
+
+def canonical_signature(
+    target: str, vuln_class: str, title: str, signals: dict | None
+) -> str:
+    """Stable sha1 over (normalized target, class, title, sorted signal keys).
+
+    Two findings on the same asset/class with the same normalized title and the
+    same set of signals collapse to one signature — the basis for dedupe.
+    """
+    sig_signals = sorted((signals or {}).keys())
+    basis = "|".join([
+        normalize_target(target),
+        normalize_vuln_class(vuln_class),
+        normalize_title(title),
+        ",".join(sig_signals),
+    ])
+    return hashlib.sha1(basis.encode("utf-8")).hexdigest()
 
 
 def validate_signals(signals: dict | None) -> dict:

@@ -6,8 +6,14 @@
 cookies*
 *tokens*
 
-# Session data and logs
-logs/
+# Session data and logs — keep the runtime dir skeleton, ignore contents
+logs/*
+!logs/sessions/
+!logs/runs/
+logs/sessions/*
+!logs/sessions/.gitkeep
+logs/runs/*
+!logs/runs/.gitkeep
 *.log
 
 # Evidence with captured traffic
@@ -34,3 +40,5 @@ learning_engine/memory/learning.db-*
 # OS junk
 Thumbs.db
 .DS_Store
+# Owned-account creds — never commit (template is login.md.example)
+login.md

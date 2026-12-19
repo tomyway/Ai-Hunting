@@ -1,0 +1,26 @@
+# login.md — Owned Account (template)
+
+> Copy this file to `login.md` and fill in your real values.
+> `login.md` is git-ignored and MUST never be committed (it holds a password).
+>
+> The hunter reads this at the start of every `/hunt` and logs into the inbox to
+> read OTPs, verification codes, magic links, and password-reset links. Use ONLY
+> this owned account — never temp-mail, never third-party accounts.
+
+## Account
+- **Email:** lednertrevion@gmail.com
+- **Password:** <PUT-YOUR-PASSWORD-HERE>
+- **Provider / inbox URL:** https://mail.google.com
+
+## Login steps (Chrome MCP)
+1. Navigate to the inbox URL above.
+2. Click "Sign in".
+3. Type the email, click Next.
+4. Type the password, click Next until the inbox loads.
+5. Confirm the inbox is open before starting the hunt.
+
+## Notes
+- If 2FA/app-password is enabled on this Gmail account, put the app password here
+  instead of the normal password, or disable interactive 2FA for this owned test
+  account so the agent can log in unattended.
+- Keep this inbox dedicated to bug-bounty registrations/OTPs only.
